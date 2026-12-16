@@ -1,5 +1,7 @@
 # Nanocrystal Builder
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25296553.svg)](https://doi.org/10.5281/zenodo.25296553)
+
 Atom-by-atom models of nanocrystals from CIF files, saved as `.xyz` files for PDF analysis, with publication-quality, VESTA-style pictures.
 
 It combines three earlier scripts in one window: building the models (`make_models`), finding a view with the mouse (`rotate_cluster`) and saving a high-resolution transparent PNG (`draw_cluster`).
@@ -98,10 +100,26 @@ MIT License for the app, see [LICENSE](LICENSE). The 26 COD files are from the C
 
 Idea, design and direction: **moinulshdu** (moinulshdu@gmail.com). The code and documentation were written with the help of Claude, an AI assistant made by Anthropic.
 
-Free for anyone to use, share and build upon. If it helps your work, an acknowledgment is appreciated:
+Free for anyone to use, share and build upon.
 
-> Structure models built with Nanocrystal Builder 2.0 by moinulshdu (moinulshdu@gmail.com).
+## How to cite
 
-GitHub's "Cite this repository" button uses [CITATION.cff](CITATION.cff).
+If Nanocrystal Builder helps your work, please cite it:
+
+> Islam, M. M. (2026). *Nanocrystal Builder* (Version 2.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25296553
+
+```bibtex
+@software{islam_nanocrystal_builder,
+  author    = {Islam, Md Moinul},
+  title     = {Nanocrystal Builder},
+  year      = {2026},
+  version   = {2.0.1},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25296553},
+  url       = {https://doi.org/10.5281/zenodo.25296553}
+}
+```
+
+The **Cite this repository** button on this page (right-hand side) gives the same reference in APA and BibTeX. The Zenodo page behind the DOI offers more styles and lists every version. Please also cite the crystal structures you used: the app shows the paper and COD link for each.
 
 The CdSe zinc blende file was written for this app from published values (Lao et al., Phys. Rev. B 48, 11701, 1993), since COD has no entry for it. The other 26 structures come from COD; see the link shown in the app for each.
