@@ -6,7 +6,7 @@ authors:
   - family-names: "Islam"
     given-names: "Md Moinul"
     email: "moinulshdu@gmail.com"
-version: "2.0"
+version: "2.0.1"
 date-released: "2026-12-16"
 license: MIT
 repository-code: "https://github.com/moinulshdu/NanocrystalBuilder"

@@ -1,5 +1,5 @@
 """Nanocrystal Builder - atomistic nanocrystal models (.xyz) from CIF files."""
-__version__ = "2.0"
+__version__ = "2.0.1"
 __date__ = "December 2026"
 __author__ = "moinulshdu"
 __email__ = "moinulshdu@gmail.com"

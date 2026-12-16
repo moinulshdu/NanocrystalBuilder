@@ -24,7 +24,8 @@
     <button data-view="a" title="Look along a">a</button>
     <button data-view="b" title="Look along b">b</button>
     <button data-view="c" title="Look along c">c</button>
-    <button data-view="111" title="Look along [111]">[111]</button>
+    <select id="viewsel" title="Look along a direction [u v w] or straight at a plane (h k l)" aria-label="More directions and planes"></select>
+    <span id="viewown" class="hidden"><input id="viewtxt" type="text" placeholder="(2 1 0) or [1 -1 0]" aria-label="Your own direction or plane"><button id="viewgo">Go</button></span>
     <button data-view="default" title="Default view">↺</button>
   </div>
 </div>

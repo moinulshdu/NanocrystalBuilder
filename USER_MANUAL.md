@@ -1,4 +1,4 @@
-# Nanocrystal Builder 2.0 – User Manual
+# Nanocrystal Builder 2.0.1 – User Manual
 
 
 # User Manual
@@ -591,9 +591,9 @@ Nanocrystal Builder also runs in a web browser, on a phone, a tablet or a comput
 - The model fills the whole screen. One finger turns it; two fingers pinch to zoom and drag to move it; double-tap fits it to the screen. With a mouse: drag to turn, right-drag to move, wheel to zoom, Shift+drag to roll.
 - Tap an atom to see what it is; tap more atoms for distances, angles and torsion angles. Tap empty space to clear. Long-press an atom to select it for deleting.
 - The round buttons along the bottom (on a wide screen, down the left side) open the panels: Structure, Shape, Display, Advanced, Series, Scattering, Save and Help.
-- A panel floats over the model and is see-through, so the model stays visible behind it. While you drag a slider, the panel fades almost completely so you can watch the change; it comes back when you let go.
+- A panel floats over the model and is see-through, so the model stays visible behind it. While you drag a slider, the panel fades almost completely so you can watch the change; it comes back when you let go. The "See-through panels" slider is the exception: the panel stays, so you can see how see-through it becomes.
 - Drag the panel's handle down to make it smaller, or press the minimise button (—) to tuck it away; tap the same round button to open it again. On a wide screen the panel sits at the side and can be pinned open.
-- The small buttons at the top right fit the model, look along a, b, c or [111], and give the default view.
+- The small buttons at the top right fit the model, look along a, b or c, and give the default view. The More list next to them holds directions in square brackets, [111], [110], [100], planes in round brackets, (100), (010), (001), (110), (101), (011), (111), and a*, b*, c*: pick one to look along that direction or straight at that plane. "Type your own…" takes any other, for example (2 1 0) or [1 -1 0] (plain numbers mean a plane); your own entries are added to the list and kept for next time.
 - Display › Look: light or dark panels, and how see-through they are.
 
 ## Differences from the desktop app
@@ -783,8 +783,8 @@ The app is plain Python text files that you can open and read. There is no insta
 
 # About
 
-Nanocrystal Builder 2.0, December 2026. Idea, design and direction: moinulshdu (moinulshdu@gmail.com).
+Nanocrystal Builder 2.0.1, December 2026. Idea, design and direction: moinulshdu (moinulshdu@gmail.com).
 
 The code and documentation were written with the help of Claude, an AI assistant made by Anthropic (models: Claude Fable 5.2, "claude-fable-5-2", from November 2026, and Claude Opus 5.5, "claude-opus-5-5", for versions 1.4 to 2.0 and the web app in December 2026), following moinulshdu's instructions.
 
-Structure models built with Nanocrystal Builder 2.0 by moinulshdu (moinulshdu@gmail.com).
+Structure models built with Nanocrystal Builder 2.0.1 by moinulshdu (moinulshdu@gmail.com).

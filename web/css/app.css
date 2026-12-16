@@ -25,6 +25,11 @@ button { font: inherit; color: inherit; }
 #viewbtns { display: flex; gap: 2px; padding: 3px; }
 #viewbtns button { border: 0; background: transparent; padding: 5px 9px; border-radius: 999px; cursor: pointer; font-size: 13px; }
 #viewbtns button:hover { background: var(--accent-soft); }
+#viewbtns select { -webkit-appearance: none; appearance: none; max-width: none; width: 4.9em; font-size: 13px; padding: 5px 9px; color: var(--text); border-radius: 999px; background: transparent; border-color: transparent; cursor: pointer; }
+#viewbtns select:hover { background: var(--accent-soft); }
+#viewown { display: inline-flex; align-items: center; gap: 2px; }
+#viewown.hidden { display: none; }
+#viewtxt { width: 9.5em; font-size: 13px; padding: 4px 8px; border-radius: 999px; }
 #measure, #selchip { position: fixed; top: calc(52px + var(--safe-t)); left: 50%; transform: translateX(-50%); z-index: 5; font-size: 13px; max-width: 94vw; text-align: center; }
 #selchip { display: flex; align-items: center; gap: 8px; top: calc(92px + var(--safe-t)); }
 #selchip button { border: 0; border-radius: 999px; padding: 4px 10px; background: var(--accent); color: white; cursor: pointer; }
@@ -59,7 +64,7 @@ button { font: inherit; color: inherit; }
 #panel.peek header, #panel.peek #phandle, #panel.peek #pbody > *:not(.peekkeep) { opacity: 0; }
 #panel.peek .peekkeep { opacity: 1; }
 #panel.peek .peekkeep .row:not(.active) { opacity: 0; }
-#panel.peek .row.active { background: rgba(var(--glass-rgb), .85); border-radius: 12px; }
+#panel.peek .row.active { background: rgba(var(--glass-rgb), .92); border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0, 0, 0, .22); }
 
 @media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
   :root { --dock: 0px; }

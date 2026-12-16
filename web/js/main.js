@@ -1,4 +1,4 @@
-// Nanocrystal Builder 2.0, web app: the interface. Models are built in a background worker
+// Nanocrystal Builder 2.0.1, web app: the interface. Models are built in a background worker
 // (worker.js -> core.js), drawn by viewer.js, and every control lives in a floating panel.
 import * as core from "./core.js";
 import { CIFS, ELEMENTS, COMMON_OX } from "./data.js";
@@ -9,7 +9,7 @@ import { linePlot, imagePlot } from "./plot.js";
 import { PAGES, ABOUT } from "./help.js";
 
 const $ = (id) => document.getElementById(id);
-const VERSION = "2.0";
+const VERSION = "2.0.1";
 const BUILTIN = Object.fromEntries(CIFS);
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
@@ -36,7 +36,7 @@ const DEFAULTS = {
   adv: { shellMat: "", shellT: 2, scale: 100, dfrom: "", dto: "", dfrac: 0, dwhere: "all", seed: 1, stackOn: false, stack: "", capOn: false, capCat: "Cl", capAn: "H",
     sliceOn: false, slicePlane: "1 0 0", slicePos: 0, sliceMode: "half", sliceT: 4, cutHkl: "1 1 1", cutD: 5, cutSide: "beyond" },
   disp: { style: "ball", atomScale: 0.33, bondRadius: 0.09, persp: 0, polyAlpha: 0.75, polyMin: 4, showCell: true, showAxes: true, showScale: false, highlight: false, bondColor: "split", bg: "#ffffff", theme: "light", alpha: 0.74 },
-  elColors: {}, elRadii: {}, polyEls: null, table: {},
+  elColors: {}, elRadii: {}, polyEls: null, table: {}, views: [],
   scat: { plot: "gr", kind: "xray", source: 0, lam: 1.5406, qmin: 1, qmax: 25, uiso: 0.005, qdamp: 0, rmax: 30, partial: false, lorch: false, from: "model", t1: 10, t2: 90, fwhm: 0.1, size: 0, pol: true, logy: false, hkl: true, dist: 200, dsize: 400, res: 1, zpow: 1.7 },
   series: { tet: true, n1: 8, n2: 11, tmax: 3, emax: 0, unequal: false, sph: true, d1: 2, d2: 3.6, dd: 0.4, more: false, mshape: "cube", v1: "", f1: 2, t1: 4, s1: 0.5, v2on: false, v2: "", f2: 4, t2: 10, s2: 2, adv: false },
 };
@@ -256,11 +256,55 @@ document.addEventListener("keydown", (e) => {
   else if ((e.ctrlKey || e.metaKey) && e.key === "z") { edits.pop(); showEdited(); }
   else if (e.key === "f") viewer.fit();
 });
-document.querySelectorAll("#viewbtns button").forEach((b) => b.onclick = () => {
+document.querySelectorAll("#viewbtns button[data-view]").forEach((b) => b.onclick = () => {
   const v = b.dataset.view, L = latStruct()?.lattice;
   if (v === "fit") viewer.fit(); else if (v === "default") defaultView();
-  else if (L) { const dir = v === "111" ? core.add(core.add(L[0], L[1]), L[2]) : L["abc".indexOf(v)]; viewer.lookAlong(dir); }
+  else if (L) viewer.lookAlong(L["abc".indexOf(v)]);
 });
+// directions [u v w] and planes (h k l), as in the desktop app; plain numbers mean a plane
+const VIEWS = ["[111]", "[110]", "[100]", "(100)", "(010)", "(001)", "(110)", "(101)", "(011)", "(111)", "a*", "b*", "c*"];
+function viewDir(text) {
+  const t = String(text).trim(), L = latStruct()?.lattice;
+  if (!L) throw new Error("Build a model first.");
+  const star = /^([abc])\*$/i.exec(t);
+  if (star) return normalOf([0, 1, 2].map((k) => (k === "abc".indexOf(star[1].toLowerCase()) ? 1 : 0)));
+  const n = core.parseHkl(t.replace(/[\[\]()]/g, " "));
+  if (t.startsWith("[")) return core.add(core.add(core.mul(L[0], n[0]), core.mul(L[1], n[1])), core.mul(L[2], n[2]));
+  return normalOf(n);
+}
+function viewName(text) {
+  const t = String(text).trim();
+  if (/^[abc]\*$/i.test(t)) return t.toLowerCase();
+  const n = core.parseHkl(t.replace(/[\[\]()]/g, " ")), inner = n.some((v) => Math.abs(v) > 9 || !Number.isInteger(v)) ? n.join(" ") : n.join("");
+  return t.startsWith("[") ? `[${inner}]` : `(${inner})`;
+}
+function fillViews() {
+  const sel = $("viewsel"); sel.textContent = "";
+  sel.append(h("option", { value: "" }, "More ▾"));
+  const own = (S.views || []).filter((v) => !VIEWS.includes(v));
+  const groups = [["Directions", VIEWS.filter((v) => v.startsWith("["))], ["Planes", VIEWS.filter((v) => v.startsWith("("))], ["Reciprocal axes", VIEWS.filter((v) => v.endsWith("*"))], ["Your own", own]];
+  for (const [label, list] of groups) if (list.length) { const g = h("optgroup", { label }); for (const v of list) g.append(h("option", { value: v }, v)); sel.append(g); }
+  sel.append(h("option", { value: "own" }, "Type your own…"));
+  if (own.length) sel.append(h("option", { value: "clear" }, "Forget my own entries"));
+}
+function lookAt(text) {
+  try {
+    viewer.lookAlong(viewDir(text));
+    const name = viewName(text);
+    if (!VIEWS.includes(name) && !(S.views || []).includes(name)) { S.views = [...(S.views || []), name].slice(-12); save(); fillViews(); }
+    return true;
+  } catch (e) { toast(e.message); return false; }
+}
+$("viewsel").onchange = () => {
+  const sel = $("viewsel"), v = sel.value; sel.value = "";
+  if (v === "own") { $("viewown").classList.remove("hidden"); sel.classList.add("hidden"); $("viewtxt").focus(); }
+  else if (v === "clear") { S.views = []; save(); fillViews(); }
+  else if (v) lookAt(v);
+};
+const closeOwn = () => { $("viewown").classList.add("hidden"); $("viewsel").classList.remove("hidden"); };
+$("viewgo").onclick = () => { if (lookAt($("viewtxt").value)) closeOwn(); };
+$("viewtxt").addEventListener("keydown", (e) => { if (e.key === "Enter") $("viewgo").click(); else if (e.key === "Escape") closeOwn(); });
+fillViews();
 
 // ------------------------------------------------------------------ small widgets
 function h(tag, attrs = {}, ...kids) {
@@ -279,7 +323,7 @@ function stepper(obj, key, min, max, step, onchange, unit = "") {
   inp.addEventListener("keydown", (e) => { if (e.key === "Enter") inp.blur(); });
   return [h("span", { class: "step" }, h("button", { onclick: () => set(+obj[key] - step), "aria-label": "less" }, "−"), inp, h("button", { onclick: () => set(+obj[key] + step), "aria-label": "more" }, "+")), unit ? h("span", { class: "unit" }, unit) : null];
 }
-function slider(obj, key, min, max, step, oninput, digits = 2) {
+function slider(obj, key, min, max, step, oninput, digits = 2, peekable = true) {
   const val = h("span", { class: "val" }, (+obj[key]).toFixed(digits));
   const r = h("input", { type: "range", min, max, step, value: obj[key] });
   const paint = () => r.style.setProperty("--p", `${((r.value - min) / (max - min)) * 100}%`);
@@ -287,7 +331,8 @@ function slider(obj, key, min, max, step, oninput, digits = 2) {
   let raf = 0;
   r.addEventListener("input", () => { obj[key] = +r.value; val.textContent = (+r.value).toFixed(digits); paint(); cancelAnimationFrame(raf); raf = requestAnimationFrame(oninput); });
   const peek = (on) => { const p = $("panel"), rw = r.closest(".row"); p.classList.toggle("peek", on); rw?.classList.toggle("active", on); rw?.parentElement?.classList.toggle("peekkeep", on); };
-  r.addEventListener("pointerdown", () => peek(true));
+  // the see-through slider changes the panel itself, so the panel stays in full view while it moves
+  if (peekable) r.addEventListener("pointerdown", () => peek(true));
   for (const ev of ["pointerup", "pointercancel", "change", "blur"]) r.addEventListener(ev, () => { peek(false); save(); });
   return [r, val];
 }
@@ -539,7 +584,7 @@ function panelDisplay(b) {
   }
   b.append(h("div", { class: "btns" }, h("button", { class: "btn", onclick: () => { S.elColors = {}; S.elRadii = {}; up(); refreshPanel(); } }, "Standard colours and sizes")));
   b.append(sec("Look"));
-  b.append(row("Panels", select(d, "theme", [["light", "Light"], ["dark", "Dark"]], up)), row("See-through panels", ...slider(d, "alpha", 0.35, 0.95, 0.01, up)));
+  b.append(row("Panels", select(d, "theme", [["light", "Light"], ["dark", "Dark"]], up)), row("See-through panels", ...slider(d, "alpha", 0.35, 0.95, 0.01, up, 2, false)));
   const bg = h("input", { type: "color", value: d.bg }); bg.oninput = () => { d.bg = bg.value; up(); };
   b.append(row("Background", bg));
   b.append(note("Colours, sizes and styles change only the picture, never the saved files."));

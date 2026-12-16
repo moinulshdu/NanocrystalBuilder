@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 – December 2026
+
+- Web app: the View bar has a More list with the same directions and planes as the desktop app ([111], [110], [100], (100), (010), (001), (110), (101), (011), (111), a*, b*, c*), plus "Type your own…" for any other; your own entries are kept for next time.
+- Web app: the Display panel no longer disappears while the "See-through panels" slider is dragged; the panel stays so you can see the change. The row of any other slider being dragged now has a border and shadow, so it stays visible when the panels and the background have the same colour.
+
 ## 2.0 – December 2026
 
 - Web app for phones, tablets and computers (folder web/): the model fills the screen, the controls float over it in see-through panels that fade while a slider is dragged and can be minimised; touch gestures; light or dark panels. Same structures, shapes, modifications, bond table, analysis, scattering and file formats as the desktop app, built in a background thread and drawn with the graphics card. Works offline and can be added to the home screen; share links; sessions; series as a zip. Checked atom for atom against the desktop app (tests/web).
