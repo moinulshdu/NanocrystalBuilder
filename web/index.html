@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Nanocrystal Builder</title>
+<meta name="claude:search" content="A 3D nanocrystal model builder that runs in the browser: pick a crystal structure, choose a shape such as a tetrahedron, sphere, platelet or rod, and turn the atom-by-atom model with your fingers. Floating see-through panels hold the controls, simulated X-ray and neutron scattering plots (S(Q), F(Q), G(r), powder patterns) and file export. Similar to VESTA or CrystalMaker for nanoparticles.">
+<meta name="description" content="Atom-by-atom nanocrystal models from CIF files, with simulated scattering and PDF. Runs on your device.">
+<meta name="theme-color" content="#eef1f5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="light">
+<canvas id="view" aria-label="3D view of the model"></canvas>
+
+<div id="topbar">
+  <div id="modelpill" class="glass pill"><b id="formula">…</b><span id="atomcount"></span><span id="status"></span></div>
+  <div id="viewbtns" class="glass pill">
+    <button data-view="fit" title="Fit to screen">Fit</button>
+    <button data-view="a" title="Look along a">a</button>
+    <button data-view="b" title="Look along b">b</button>
+    <button data-view="c" title="Look along c">c</button>
+    <button data-view="111" title="Look along [111]">[111]</button>
+    <button data-view="default" title="Default view">↺</button>
+  </div>
+</div>
+<div id="measure" class="glass pill hidden"></div>
+<div id="selchip" class="glass pill hidden"><span id="seltext"></span><button id="seldel">Delete</button><button id="selclear">✕</button></div>
+<div id="scalebar" class="hidden"><div id="scaleline"></div><span id="scaletext"></span></div>
+<svg id="axes" width="70" height="70" viewBox="-35 -35 70 70" aria-hidden="true"></svg>
+
+<nav id="dock" class="glass">
+  <button data-panel="structure" title="Structure"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="12" cy="17" r="2.6"/><path d="M8 8l2.6 7M15.6 8l-2.4 7M8.5 6.8l6-.6"/></svg><span>Structure</span></button>
+  <button data-panel="shape" title="Shape"><svg viewBox="0 0 24 24"><path d="M12 3l8 15H4z"/></svg><span>Shape</span></button>
+  <button data-panel="display" title="Display"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z"/></svg><span>Display</span></button>
+  <button data-panel="advanced" title="Advanced"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Advanced</span></button>
+  <button data-panel="series" title="Series"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Series</span></button>
+  <button data-panel="scatter" title="Scattering and PDF"><svg viewBox="0 0 24 24"><path d="M3 18h18M4 18c2-12 3-12 4 0 1-7 2-7 3 0 1-4 2-4 3 0 1-2 2-2 3 0"/></svg><span>Scattering</span></button>
+  <button data-panel="save" title="Save and share"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span>Save</span></button>
+  <button data-panel="help" title="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .3c0 1.7-2.5 2-2.5 3.7M12 17h.01"/></svg><span>Help</span></button>
+</nav>
+
+<section id="panel" class="glass hidden" aria-live="polite">
+  <div id="phandle"><span></span></div>
+  <header><h2 id="ptitle"></h2><button id="pmin" title="Minimise">—</button></header>
+  <div id="pbody"></div>
+</section>
+<div id="toast" class="hidden"></div>
+<input id="fileinput" type="file" hidden>
+<script type="module" src="js/main.js"></script>
+<noscript>This app needs JavaScript.</noscript>
+</body>
+</html>

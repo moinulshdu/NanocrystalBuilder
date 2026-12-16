@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Files saved while testing (keep the ones in docs/ and the icons)
+/*.png
+/*.jpg
+/*.svg
+/*.gif
+/*.xyz
+/*.ncb
+
+# Release downloads are attached to GitHub Releases, not committed
+*.zip

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Nanocrystal Builder in your work, please cite it as below. Please also cite the crystal structures you used (their COD links are shown in the app)."
+title: "Nanocrystal Builder"
+type: software
+authors:
+  - family-names: "Islam"
+    given-names: "Md Moinul"
+    email: "moinulshdu@gmail.com"
+version: "2.0"
+date-released: "2026-12-16"
+license: MIT
+repository-code: "https://github.com/moinulshdu/NanocrystalBuilder"
+keywords:
+  - nanocrystal
+  - atomistic model
+  - pair distribution function
+  - CIF
+  - crystallography
