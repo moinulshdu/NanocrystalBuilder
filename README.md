@@ -106,14 +106,14 @@ Free for anyone to use, share and build upon.
 
 If Nanocrystal Builder helps your work, please cite it:
 
-> Islam, M. M. (2026). *Nanocrystal Builder* (Version 2.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25296553
+> Islam, M. M. (2026). *Nanocrystal Builder* (Version 2.0.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25296553
 
 ```bibtex
 @software{islam_nanocrystal_builder,
   author    = {Islam, Md Moinul},
   title     = {Nanocrystal Builder},
   year      = {2026},
-  version   = {2.0.1},
+  version   = {2.0.2},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25296553},
   url       = {https://doi.org/10.5281/zenodo.25296553}

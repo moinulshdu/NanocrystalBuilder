@@ -1,4 +1,4 @@
-// Nanocrystal Builder 2.0.1, web app: the interface. Models are built in a background worker
+// Nanocrystal Builder 2.0.2, web app: the interface. Models are built in a background worker
 // (worker.js -> core.js), drawn by viewer.js, and every control lives in a floating panel.
 import * as core from "./core.js";
 import { CIFS, ELEMENTS, COMMON_OX } from "./data.js";
@@ -9,7 +9,7 @@ import { linePlot, imagePlot } from "./plot.js";
 import { PAGES, ABOUT } from "./help.js";
 
 const $ = (id) => document.getElementById(id);
-const VERSION = "2.0.1";
+const VERSION = "2.0.2";
 const BUILTIN = Object.fromEntries(CIFS);
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 

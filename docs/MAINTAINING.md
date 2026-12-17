@@ -11,4 +11,4 @@ Screenshots for the README live in `docs/screenshots/`. Replace a picture by sav
 
 - The web app is the folder web/. The workflow .github/workflows/pages.yml publishes it on GitHub Pages at https://moinulshdu.github.io/NanocrystalBuilder/ each time web/ changes on main. One-time setup on github.com: Settings › Pages › Source: GitHub Actions.
 - After changing the Python data, CIF files or the manual, run `python tests/web/make_web_data.py` (rewrites web/js/data.js and web/js/help.js), then `python tests/web/make_golden.py` and `node tests/web/check_golden.mjs` to confirm both apps still give the same atoms.
-- When you change any web file, raise the CACHE name in web/sw.js (for example ncb-2.0.1) so phones pick up the new version.
+- When you change any web file, raise the CACHE name in web/sw.js (for example ncb-2.0.2) so phones pick up the new version.

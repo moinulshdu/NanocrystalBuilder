@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 – December 2026
+
+- Windows: a pinned taskbar button now shows the Nanocrystal Builder icon and name and starts the app. Before, it showed the Python icon. Unpin the old Python button and pin the app again.
+
 ## 2.0.1 – December 2026
 
 - Web app: the View bar has a More list with the same directions and planes as the desktop app ([111], [110], [100], (100), (010), (001), (110), (101), (011), (111), a*, b*, c*), plus "Type your own…" for any other; your own entries are kept for next time.

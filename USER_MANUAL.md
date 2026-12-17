@@ -1,4 +1,4 @@
-# Nanocrystal Builder 2.0.1 – User Manual
+# Nanocrystal Builder 2.0.2 – User Manual
 
 
 # User Manual
@@ -783,8 +783,8 @@ The app is plain Python text files that you can open and read. There is no insta
 
 # About
 
-Nanocrystal Builder 2.0.1, December 2026. Idea, design and direction: moinulshdu (moinulshdu@gmail.com).
+Nanocrystal Builder 2.0.2, December 2026. Idea, design and direction: moinulshdu (moinulshdu@gmail.com).
 
 The code and documentation were written with the help of Claude, an AI assistant made by Anthropic (models: Claude Fable 5.2, "claude-fable-5-2", from November 2026, and Claude Opus 5.5, "claude-opus-5-5", for versions 1.4 to 2.0 and the web app in December 2026), following moinulshdu's instructions.
 
-Structure models built with Nanocrystal Builder 2.0.1 by moinulshdu (moinulshdu@gmail.com).
+Structure models built with Nanocrystal Builder 2.0.2 by moinulshdu (moinulshdu@gmail.com).

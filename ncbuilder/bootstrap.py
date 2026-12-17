@@ -119,6 +119,11 @@ def main():
               "Windows/macOS: install Python from python.org (tkinter is included).\n"
               "Linux: install the package python3-tk (for example: sudo apt install python3-tk).")
         return 1
+    try:
+        from . import winshell
+        winshell.set_process_id()             # the taskbar shows Nanocrystal Builder, not Python, from the first window on
+    except Exception:
+        pass
     need = missing(required_only=True)
     if need:
         root = tk.Tk()

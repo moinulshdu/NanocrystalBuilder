@@ -17,7 +17,7 @@ from PIL import Image, ImageTk
 
 from . import APP_NAME, __version__, builder, cif, export, series
 from . import render as rd
-from . import theme
+from . import theme, winshell
 from .bonds import BondTable, COVALENT, is_anion
 from .elements import ELEMENTS, clean_symbol, info
 
@@ -172,13 +172,23 @@ class App:
     def _set_icon(self):
         try:
             if sys.platform.startswith("win"):
-                import ctypes
-                ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("moinulshdu.NanocrystalBuilder")
+                winshell.set_process_id()
                 self.root.iconbitmap(default=str(HERE / "icon.ico"))
+                # a pinned taskbar button gets the app's own name, icon and start command, not Python's
+                self.root.after(300, self._set_taskbar_identity)
             self._icon = tk.PhotoImage(file=str(HERE / "icon.png"))
             self.root.iconphoto(True, self._icon)
         except Exception:
             pass
+
+    def _taskbar_hwnd(self):
+        try:
+            return int(self.root.wm_frame(), 16)
+        except Exception:
+            return 0
+
+    def _set_taskbar_identity(self):
+        winshell.set_window_identity(self._taskbar_hwnd(), str(HERE.parent), str(HERE / "icon.ico"))
 
     # ------------------------------------------------------------ menus
     def _build_menu(self):
@@ -2751,6 +2761,8 @@ class App:
 
     def on_close(self):
         self._save_settings()
+        if sys.platform.startswith("win"):
+            winshell.clear_window_identity(self._taskbar_hwnd())
         self.root.destroy()
 
 
@@ -2879,6 +2891,7 @@ class GifDialog(tk.Toplevel):
 
 
 def main():
+    winshell.set_process_id()                # before the first window, so the taskbar never shows Python
     root = tk.Tk()
     try:
         theme.apply(root)

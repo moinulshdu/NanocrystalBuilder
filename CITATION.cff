@@ -6,9 +6,9 @@ authors:
   - family-names: "Islam"
     given-names: "Md Moinul"
     email: "moinulshdu@gmail.com"
-version: "2.0.1"
+version: "2.0.2"
 doi: "10.5281/zenodo.25296553"
-date-released: "2026-12-16"
+date-released: "2026-12-17"
 license: MIT
 identifiers:
   - type: doi
