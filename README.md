@@ -1,6 +1,6 @@
 # Nanocrystal Builder
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25296553.svg)](https://doi.org/10.5281/zenodo.25296553)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25321437.svg)](https://doi.org/10.5281/zenodo.25321437)
 
 Atom-by-atom models of nanocrystals from CIF files, saved as `.xyz` files for PDF analysis, with publication-quality, VESTA-style pictures.
 
@@ -106,7 +106,7 @@ Free for anyone to use, share and build upon.
 
 If Nanocrystal Builder helps your work, please cite it:
 
-> Islam, M. M. (2026). *Nanocrystal Builder* (Version 2.0.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25296553
+> Islam, M. M. (2026). *Nanocrystal Builder* (Version 2.0.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25321437
 
 ```bibtex
 @software{islam_nanocrystal_builder,
@@ -115,8 +115,8 @@ If Nanocrystal Builder helps your work, please cite it:
   year      = {2026},
   version   = {2.0.2},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25296553},
-  url       = {https://doi.org/10.5281/zenodo.25296553}
+  doi       = {10.5281/zenodo.25321437},
+  url       = {https://doi.org/10.5281/zenodo.25321437}
 }
 ```
 
