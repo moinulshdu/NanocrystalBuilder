@@ -7,12 +7,12 @@ authors:
     given-names: "Md Moinul"
     email: "moinulshdu@gmail.com"
 version: "2.0.2"
-doi: "10.5281/zenodo.25296553"
+doi: "10.5281/zenodo.25321437"
 date-released: "2026-12-17"
 license: MIT
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25296553"
+    value: "10.5281/zenodo.25321437"
     description: "Zenodo archive (all versions)"
 repository-code: "https://github.com/moinulshdu/NanocrystalBuilder"
 keywords:
